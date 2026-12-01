@@ -12,7 +12,7 @@ function getHostName(product) {
   return product.host_id?.name || product.host_id?.user_id?.name || '';
 }
 
-export default function useFilters(products, initialFilters = {}) {
+export default function useFilters(products, initialFilters = {}, { includeUnavailable = false } = {}) {
   const [filters, setFilters] = useState(() => ({
     search: '',
     category: '',
@@ -60,16 +60,16 @@ export default function useFilters(products, initialFilters = {}) {
 
   const hosts = useMemo(() => {
     const names = products
-      .filter((product) => product.isActive !== false && product.status === 'published')
+      .filter((product) => includeUnavailable || (product.isActive !== false && product.status === 'published'))
       .map(getHostName)
       .filter(Boolean);
     return [...new Set(names)].sort((a, b) => a.localeCompare(b, 'es'));
-  }, [products]);
+  }, [includeUnavailable, products]);
 
   const filteredProducts = useMemo(() => {
     const query = filters.search.trim().toLocaleLowerCase('es');
     const results = products.filter((product) => {
-      if (product.isActive === false || product.status !== 'published') return false;
+      if (!includeUnavailable && (product.isActive === false || product.status !== 'published')) return false;
       if (filters.category && product.category_id?.name !== filters.category) return false;
       if (filters.country && product.location_id?.country !== filters.country) return false;
       if (filters.city && product.location_id?.city !== filters.city) return false;
@@ -102,7 +102,7 @@ export default function useFilters(products, initialFilters = {}) {
       return results.sort((a, b) => a.title.localeCompare(b.title, 'es'));
     }
     return results;
-  }, [filters, products]);
+  }, [filters, includeUnavailable, products]);
 
   const updateFilter = useCallback((name, value) => {
     setFilters((current) => ({ ...current, [name]: value }));

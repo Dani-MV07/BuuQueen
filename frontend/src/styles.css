@@ -5987,6 +5987,293 @@ html:not([data-theme="dark"]) .booking-price-range input::-moz-range-thumb {
   border-color: #3B82F6 !important;
 }
 
+.admin-accommodation-layout {
+  margin-bottom: 28px;
+}
+
+.admin-accommodation-results {
+  min-width: 0;
+}
+
+.admin-accommodation-results .table-scroll {
+  overflow-x: auto;
+}
+
+.admin-view-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.admin-view-toolbar .booking-results-count {
+  margin: 0;
+}
+
+.admin-view-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  padding: 4px;
+}
+
+.admin-view-switch button {
+  min-height: 34px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 7px 11px;
+}
+
+.admin-view-switch button:hover,
+.admin-view-switch button.is-selected {
+  background: var(--paper);
+  color: var(--teal);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-view-switch button:focus-visible,
+.admin-calendar-controls button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.admin-accommodation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  align-items: stretch;
+  gap: 14px;
+}
+
+.admin-accommodation-card {
+  display: flex;
+  min-width: 0;
+  min-height: 220px;
+  flex-direction: column;
+  gap: 15px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  padding: 17px;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-accommodation-card-heading p {
+  margin: 0 0 6px;
+  color: var(--teal);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-accommodation-card-heading h2 {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-accommodation-card-heading span,
+.admin-accommodation-card-date {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.admin-accommodation-card-date {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+}
+
+.admin-accommodation-card-date strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.admin-accommodation-card-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.admin-accommodation-card .row-actions {
+  margin-top: auto;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 10px;
+}
+
+.admin-calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 10px 0 14px;
+}
+
+.admin-calendar-heading h2 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 1.1rem;
+  text-transform: capitalize;
+}
+
+.admin-calendar-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.admin-calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-calendar-controls button {
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 10px;
+}
+
+.admin-calendar-controls button:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.admin-calendar-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+}
+
+.admin-calendar-grid {
+  display: grid;
+  min-width: 720px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.admin-calendar-weekday {
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 10px 8px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.admin-calendar-day {
+  min-width: 0;
+  min-height: 120px;
+  border-right: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--paper);
+  padding: 7px;
+}
+
+.admin-calendar-day.is-outside-month {
+  background: var(--surface-soft);
+}
+
+.admin-calendar-day.is-today {
+  box-shadow: inset 0 0 0 2px var(--teal);
+}
+
+.admin-calendar-day-number {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.admin-calendar-day.is-outside-month .admin-calendar-day-number {
+  color: var(--muted);
+}
+
+.admin-calendar-day-number > span {
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.admin-calendar-events {
+  display: grid;
+  gap: 5px;
+}
+
+.admin-calendar-event {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  border-left: 3px solid var(--teal);
+  border-radius: 4px;
+  background: var(--surface-blue);
+  color: var(--ink);
+  padding: 5px 6px;
+  text-decoration: none;
+}
+
+.admin-calendar-event:hover {
+  border-left-color: var(--teal-dark);
+  background: var(--surface-interactive);
+}
+
+.admin-calendar-event strong,
+.admin-calendar-event small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-calendar-event strong {
+  font-size: 0.68rem;
+}
+
+.admin-calendar-event small {
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+
+@media (max-width: 620px) {
+  .admin-view-toolbar,
+  .admin-calendar-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-view-switch {
+    width: 100%;
+  }
+
+  .admin-view-switch button {
+    flex: 1;
+    padding-inline: 5px;
+  }
+}
+
 /* Browser independent white slider thumbs. */
 .booking-price-range input.booking-price-slider-min,
 .booking-price-range input.booking-price-slider-max {

@@ -48,6 +48,7 @@ export default function Shop() {
     error
   } = useProdsSearch(initialFilters);
   const [page, setPage] = useState(1);
+  const [viewMode, setViewMode] = useState('cards');
   const [priceInputs, setPriceInputs] = useState({ min: '', max: '' });
   const syncingFromUrl = useRef(false);
 
@@ -368,8 +369,28 @@ export default function Shop() {
             <p className="booking-empty">No encontramos alojamientos con esos filtros. Prueba otra búsqueda.</p>
           ) : (
             <>
-              <p className="booking-results-count">{products.length} {products.length === 1 ? 'alojamiento' : 'alojamientos'}</p>
-              <div className="booking-product-grid">
+              <div className="booking-catalog-toolbar">
+                <p className="booking-results-count">{products.length} {products.length === 1 ? 'alojamiento' : 'alojamientos'}</p>
+                <div className="booking-view-switch" role="group" aria-label="Cambiar vista de alojamientos">
+                  <button
+                    type="button"
+                    className={viewMode === 'cards' ? 'is-selected' : ''}
+                    aria-pressed={viewMode === 'cards'}
+                    onClick={() => setViewMode('cards')}
+                  >
+                    Tarjetas
+                  </button>
+                  <button
+                    type="button"
+                    className={viewMode === 'list' ? 'is-selected' : ''}
+                    aria-pressed={viewMode === 'list'}
+                    onClick={() => setViewMode('list')}
+                  >
+                    Lista
+                  </button>
+                </div>
+              </div>
+              <div className={`booking-product-grid${viewMode === 'list' ? ' is-list' : ''}`}>
                 {visibleProducts.map((product) => <ProductCard key={product._id} product={product} />)}
               </div>
               <Pagination page={page} pageCount={pageCount} onChange={setPage} />

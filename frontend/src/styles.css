@@ -6005,6 +6005,95 @@ html:not([data-theme="dark"]) .booking-price-range input::-moz-range-thumb {
   border-color: #3B82F6 !important;
 }
 
+.booking-catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.booking-catalog-toolbar .booking-results-count {
+  margin: 0;
+}
+
+.booking-view-switch {
+  display: inline-flex;
+  gap: 4px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  padding: 4px;
+}
+
+.booking-view-switch button {
+  min-height: 32px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+
+.booking-view-switch button:hover,
+.booking-view-switch button.is-selected {
+  background: var(--paper);
+  color: var(--teal);
+  box-shadow: var(--shadow-sm);
+}
+
+.booking-view-switch button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.booking-product-grid.is-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.booking-product-grid.is-list .booking-product-card {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.2fr);
+}
+
+.booking-product-grid.is-list .booking-product-image {
+  height: auto;
+  min-height: 190px;
+}
+
+.booking-product-grid.is-list .booking-product-copy {
+  min-height: 0;
+}
+
+@media (max-width: 620px) {
+  .booking-catalog-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .booking-view-switch {
+    width: 100%;
+  }
+
+  .booking-view-switch button {
+    flex: 1;
+  }
+
+  .booking-product-grid.is-list .booking-product-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking-product-grid.is-list .booking-product-image {
+    height: 190px;
+    min-height: 0;
+  }
+}
+
 .admin-accommodation-layout {
   margin-bottom: 28px;
 }

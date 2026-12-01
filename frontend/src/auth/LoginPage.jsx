@@ -6,14 +6,21 @@ export default function LoginPage() {
     const location = useLocation();
     const navigate = useNavigate();
     const { isAuthenticated, isAdmin, login } = useAuth();
+    const from = location.state?.from;
+    const requestedDestination = from?.pathname
+        ? `${from.pathname}${from.search || ''}${from.hash || ''}`
+        : null;
+    const customerDestination = from?.pathname === '/profile' || /^\/booking\/[^/]+$/.test(from?.pathname || '')
+        ? requestedDestination
+        : '/booking';
+    const adminDestination = requestedDestination || '/accommodations';
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [submitting, setSubmitting] = useState(false);
-    const destination = location.state?.from?.pathname || '/accommodations';
 
     if (isAuthenticated) {
-        return <Navigate to={isAdmin ? destination : '/booking'} replace />;
+        return <Navigate to={isAdmin ? adminDestination : customerDestination} replace />;
     }
 
     async function handleSubmit(event) {
@@ -26,7 +33,7 @@ export default function LoginPage() {
             const role = session?.user?.role_id;
             const roleName = role?.slug || role?.name || session?.user?.role;
             const loggedInAsAdmin = typeof roleName === 'string' && roleName.toLowerCase() === 'admin';
-            navigate(loggedInAsAdmin ? destination : '/booking', { replace: true });
+            navigate(loggedInAsAdmin ? adminDestination : customerDestination, { replace: true });
         } catch (loginError) {
             setError(loginError.message || 'No se pudo iniciar sesión.');
         } finally {

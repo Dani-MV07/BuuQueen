@@ -4600,6 +4600,24 @@ textarea:focus {
   color: #17243b;
 }
 
+.booking-login-link {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  border-radius: 8px;
+  background: #eef4fb;
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding-inline: 11px;
+  text-decoration: none;
+}
+
+.booking-login-link:hover {
+  background: #feba02;
+  color: #17243b;
+}
+
 .brand-mark {
   width: 44px;
   height: 44px;

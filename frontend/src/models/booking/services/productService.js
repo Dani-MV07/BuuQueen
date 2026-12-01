@@ -11,7 +11,7 @@ async function runRequest(callback, fallbackMessage) {
 
 const productService = {
   list: () => runRequest(async () => {
-    const products = await request('/accommodations');
+    const products = await request('/accommodations', { includeAuth: false });
     if (!Array.isArray(products)) {
       throw new Error('La respuesta del catálogo no tiene un formato válido.');
     }
@@ -21,6 +21,8 @@ const productService = {
     try {
       return await request(`/accommodations/slug/${encodeURIComponent(slug)}`);
     } catch (detailError) {
+      if (detailError.status !== 404) throw detailError;
+
       const products = await request('/accommodations');
       if (!Array.isArray(products)) {
         throw detailError;

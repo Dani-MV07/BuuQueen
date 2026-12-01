@@ -3,7 +3,7 @@ import { useAuth } from '../../../auth/AuthContext';
 
 export default function BookingHeader() {
   const navigate = useNavigate();
-  const { user, isAdmin, logout } = useAuth();
+  const { user, isAdmin, isAuthenticated, logout } = useAuth();
   const displayName = user?.name || user?.email || 'Mi cuenta';
 
   function handleLogout() {
@@ -28,10 +28,16 @@ export default function BookingHeader() {
         <NavLink to="/profile">Mi cuenta</NavLink>
         {isAdmin && <NavLink className="booking-dashboard-link" to="/accommodations">Dashboard admin</NavLink>}
       </nav>
-      <div className="booking-account">
-        <span className="booking-account-name" title={displayName}>{displayName}</span>
-        <button className="booking-logout" type="button" onClick={handleLogout}>Cerrar sesión</button>
-      </div>
+      {isAuthenticated ? (
+        <div className="booking-account">
+          <span className="booking-account-name" title={displayName}>{displayName}</span>
+          <button className="booking-logout" type="button" onClick={handleLogout}>Cerrar sesión</button>
+        </div>
+      ) : (
+        <div className="booking-account">
+          <NavLink className="booking-login-link" to="/login">Iniciar sesión</NavLink>
+        </div>
+      )}
     </header>
   );
 }

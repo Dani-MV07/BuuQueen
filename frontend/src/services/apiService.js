@@ -9,13 +9,14 @@ export function resolveAssetUrl(value) {
 }
 
 export async function request(path, options = {}) {
-  const token = getAuthToken();
+  const { includeAuth = true, ...requestOptions } = options;
+  const token = includeAuth ? getAuthToken() : null;
   const response = await fetch(`${API_URL}${path}`, {
-    ...options,
+    ...requestOptions,
     headers: {
       'Content-Type': 'application/json',
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...(options.headers || {})
+      ...(requestOptions.headers || {})
     }
   });
 
@@ -27,7 +28,9 @@ export async function request(path, options = {}) {
     } catch {
       // 204 / non-JSON response
     }
-    throw new Error(message);
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
   }
 
   if (response.status === 204) return null;

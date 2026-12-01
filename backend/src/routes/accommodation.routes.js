@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { AccommodationController } from '../controllers/accommodation.controller.js';
 import { validateRequest } from '../middlewares/validation.middleware.js';
 import { authorizeRoles } from '../middlewares/authorize.middleware.js';
+import { authenticate } from '../middlewares/authenticate.middleware.js';
 
 const router = Router();
 
@@ -69,7 +70,7 @@ const statusSchema = z.object({
 
 router.get('/', AccommodationController.getAll);
 router.get('/deleted', authorizeRoles('admin'), AccommodationController.getDeleted);
-router.get('/slug/:slug', validateRequest(slugSchema), AccommodationController.getBySlug);
+router.get('/slug/:slug', authenticate, validateRequest(slugSchema), AccommodationController.getBySlug);
 router.get('/:id', authorizeRoles('admin'), validateRequest(idParams), AccommodationController.getById);
 router.post('/', authorizeRoles('admin'), validateRequest(createSchema), AccommodationController.create);
 router.patch('/:id', authorizeRoles('admin'), validateRequest(updateSchema), AccommodationController.update);

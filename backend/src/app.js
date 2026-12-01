@@ -17,7 +17,7 @@ import userRoutes from './routes/user.routes.js';
 import variantRoutes from './routes/variant.routes.js';
 import { PROFILE_AVATAR_DIRECTORY } from './services/profile-avatar-storage.js';
 import { errorHandler } from './middlewares/errorHandler.js';
-import { authenticate } from './middlewares/authenticate.middleware.js';
+import { authenticate, optionalAuthenticate } from './middlewares/authenticate.middleware.js';
 import { authorizeRoles } from './middlewares/authorize.middleware.js';
 import { serveSwagger, setupSwagger } from './config/swagger.js';
 
@@ -41,8 +41,8 @@ app.use('/uploads/profile-avatars', (req, res, next) => {
 app.use('/api-docs', serveSwagger, setupSwagger);
 
 app.use('/api/auth', authRoutes);
-app.use('/api/booking', authenticate, bookingRoutes);
-app.use('/api/accommodations', authenticate, accommodationRoutes);
+app.use('/api/booking', bookingRoutes);
+app.use('/api/accommodations', optionalAuthenticate, accommodationRoutes);
 app.use('/api/categories', ...adminAccess, categoryRoutes);
 app.use('/api/hosts', ...adminAccess, hostRoutes);
 app.use('/api/images', ...adminAccess, imageRoutes);

@@ -47,44 +47,46 @@ export default function AppRoutes() {
     <Suspense fallback={<Skeleton />}>
       <Routes>
         <Route path="/login" element={<LoginPage />} />
-        <Route element={<AuthGuard />}>
-          <Route index element={<HomeRedirect />} />
-          <Route path="/profile" element={<ProfileRoute />} />
-          <Route element={<BookingLayout />}>
-            <Route path="/booking" element={<BookingHome />} />
-            <Route path="/booking/shop" element={<BookingShop />} />
+        <Route index element={<HomeRedirect />} />
+        <Route element={<BookingLayout />}>
+          <Route path="/booking" element={<BookingHome />} />
+          <Route path="/booking/shop" element={<BookingShop />} />
+          <Route element={<AuthGuard />}>
             <Route path="/booking/:slug" element={<BookingDetails />} />
           </Route>
-          <Route element={<AdminGuard />}>
-            <Route element={<Layout />}>
-              <Route path="/accommodations" element={<AccommodationList />} />
-              <Route path="/accommodations/new" element={<AccommodationCreate />} />
-              <Route path="/accommodations/:id/edit" element={<AccommodationEdit />} />
-              <Route path="/categories" element={<CategoryList />} />
-              <Route path="/categories/new" element={<CategoryCreate />} />
-              <Route path="/categories/:id/edit" element={<CategoryEdit />} />
-              <Route path="/hosts" element={<HostList />} />
-              <Route path="/hosts/new" element={<HostCreate />} />
-              <Route path="/hosts/:id/edit" element={<HostEdit />} />
-              <Route path="/locations" element={<LocationList />} />
-              <Route path="/locations/new" element={<LocationCreate />} />
-              <Route path="/locations/:id/edit" element={<LocationEdit />} />
-              <Route path="/roles" element={<RoleList />} />
-              <Route path="/roles/new" element={<RoleCreate />} />
-              <Route path="/roles/:id/edit" element={<RoleEdit />} />
-              <Route path="/users" element={<UserList />} />
-              <Route path="/users/new" element={<UserCreate />} />
-              <Route path="/users/:id/edit" element={<UserEdit />} />
-              <Route path="/profiles" element={<ProfileList />} />
-              <Route path="/profiles/new" element={<ProfileCreate />} />
-              <Route path="/profiles/:id/edit" element={<ProfileEdit />} />
-              <Route path="/variants" element={<VariantList />} />
-              <Route path="/variants/new" element={<VariantCreate />} />
-              <Route path="/variants/:id/edit" element={<VariantEdit />} />
-            </Route>
-          </Route>
-          <Route path="*" element={<HomeRedirect />} />
         </Route>
+        <Route element={<AuthGuard />}>
+          <Route path="/profile" element={<ProfileRoute />} />
+        </Route>
+        <Route element={<AdminGuard />}>
+          <Route element={<Layout />}>
+            <Route path="/accommodations" element={<AccommodationList />} />
+            <Route path="/accommodations/new" element={<AccommodationCreate />} />
+            <Route path="/accommodations/:id/edit" element={<AccommodationEdit />} />
+            <Route path="/categories" element={<CategoryList />} />
+            <Route path="/categories/new" element={<CategoryCreate />} />
+            <Route path="/categories/:id/edit" element={<CategoryEdit />} />
+            <Route path="/hosts" element={<HostList />} />
+            <Route path="/hosts/new" element={<HostCreate />} />
+            <Route path="/hosts/:id/edit" element={<HostEdit />} />
+            <Route path="/locations" element={<LocationList />} />
+            <Route path="/locations/new" element={<LocationCreate />} />
+            <Route path="/locations/:id/edit" element={<LocationEdit />} />
+            <Route path="/roles" element={<RoleList />} />
+            <Route path="/roles/new" element={<RoleCreate />} />
+            <Route path="/roles/:id/edit" element={<RoleEdit />} />
+            <Route path="/users" element={<UserList />} />
+            <Route path="/users/new" element={<UserCreate />} />
+            <Route path="/users/:id/edit" element={<UserEdit />} />
+            <Route path="/profiles" element={<ProfileList />} />
+            <Route path="/profiles/new" element={<ProfileCreate />} />
+            <Route path="/profiles/:id/edit" element={<ProfileEdit />} />
+            <Route path="/variants" element={<VariantList />} />
+            <Route path="/variants/new" element={<VariantCreate />} />
+            <Route path="/variants/:id/edit" element={<VariantEdit />} />
+          </Route>
+        </Route>
+        <Route path="*" element={<HomeRedirect />} />
       </Routes>
     </Suspense>
   );

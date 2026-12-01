@@ -14,6 +14,14 @@ const swaggerDocument = {
     }
   ],
   paths: {
+    '/booking/home': {
+      get: {
+        summary: 'Obtener las secciones públicas de la página de inicio',
+        responses: {
+          '200': { description: 'Categorías, anfitriones y ubicaciones activas.' }
+        }
+      }
+    },
     '/images': {
       post: {
         summary: 'Añadir una imagen por URL a un módulo',
@@ -52,7 +60,7 @@ const swaggerDocument = {
     },
     '/accommodations': {
       get: {
-        summary: 'Obtener todos los alojamientos',
+        summary: 'Obtener alojamientos públicos; con sesión de administrador devuelve el catálogo completo',
         responses: {
           '200': { description: 'Lista de alojamientos devuelta con éxito.' }
         }
@@ -70,6 +78,17 @@ const swaggerDocument = {
         responses: {
           '201': { description: 'Alojamiento creado exitosamente.' },
           '400': { description: 'Datos de entrada no válidos.' }
+        }
+      }
+    },
+    '/accommodations/slug/{slug}': {
+      get: {
+        summary: 'Obtener los detalles autenticados de un alojamiento publicado',
+        parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' } }],
+        responses: {
+          '200': { description: 'Detalles del alojamiento.' },
+          '401': { description: 'Se requiere autenticación.' },
+          '404': { description: 'Alojamiento no encontrado o no disponible.' }
         }
       }
     },

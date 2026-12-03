@@ -6057,7 +6057,7 @@ html:not([data-theme="dark"]) .booking-price-range input::-moz-range-thumb {
 }
 
 .booking-assistant-welcome > p,
-.booking-assistant-message > p {
+.booking-assistant-message-content > p {
   margin: 0;
   color: var(--ink);
   line-height: 1.55;
@@ -6081,7 +6081,9 @@ html:not([data-theme="dark"]) .booking-price-range input::-moz-range-thumb {
   font-size: 0.875rem;
   padding: 8px 12px;
   text-align: left;
-  transition: background-color 200ms ease, border-color 200ms ease;
+  transition:
+    background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .booking-assistant-suggestions button:hover:not(:disabled) {
@@ -6102,6 +6104,8 @@ html:not([data-theme="dark"]) .booking-price-range input::-moz-range-thumb {
 }
 
 .booking-assistant-message {
+  display: grid;
+  gap: 8px;
   width: fit-content;
   max-width: min(100%, 52rem);
   border: 1px solid var(--border-soft);
@@ -6110,16 +6114,95 @@ html:not([data-theme="dark"]) .booking-price-range input::-moz-range-thumb {
   padding: 12px 16px;
 }
 
+.booking-assistant-message-author {
+  margin: 0;
+  color: var(--teal);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.booking-assistant-message.is-user .booking-assistant-message-author {
+  text-align: right;
+}
+
+.booking-assistant-message-content > p {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.booking-assistant-message-content > p + p {
+  margin-top: 8px;
+}
+
+.booking-assistant-message-content ul,
+.booking-assistant-message-content ol {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding-left: 24px;
+}
+
+.booking-assistant-message-content li {
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.booking-assistant-message-content li::marker {
+  color: var(--teal);
+}
+
+.booking-assistant-message-content strong {
+  font-weight: 700;
+}
+
+.booking-assistant-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.booking-assistant-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.booking-assistant-table th,
+.booking-assistant-table td {
+  border: 1px solid var(--border-soft);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.booking-assistant-table th {
+  background: var(--surface-blue);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.booking-assistant-table td {
+  color: var(--ink);
+}
+
 .booking-assistant-message.is-user {
   justify-self: end;
   background: var(--surface-blue);
 }
 
-.booking-assistant-message small {
-  display: block;
-  margin-top: 8px;
+.booking-assistant-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
   color: var(--muted);
   font-size: 0.75rem;
+}
+
+.booking-assistant-sources span {
+  font-weight: 600;
 }
 
 .booking-assistant-loading,

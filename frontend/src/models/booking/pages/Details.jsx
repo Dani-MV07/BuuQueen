@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ErrorState from '../../../components/shared/ErrorState';
 import Skeleton from '../../../components/shared/Skeleton';
+import AccommodationAssistant from '../components/AccommodationAssistant';
 import Carousel from '../components/Carousel';
 import productService from '../services/productService';
 
@@ -104,7 +105,15 @@ export default function Details() {
     <section className="booking-page booking-details-page">
       <Link className="booking-back-link" to="/booking/shop"><span aria-hidden="true">←</span> Volver a alojamientos</Link>
       <div className="booking-details-layout">
-        <Carousel images={product.images} title={product.title} />
+        <div className="booking-details-gallery">
+          <Carousel images={product.images} title={product.title} />
+          <AccommodationAssistant
+            key={product.slug}
+            slug={product.slug}
+            checkInDate={checkInDate}
+            checkOutDate={checkOutDate}
+          />
+        </div>
         <div className="booking-details-copy">
           <p className="eyebrow">{product.location_id?.name}</p>
           <h1>{product.title}</h1>

@@ -10,7 +10,7 @@ const accommodationRepository = {
     try {
       return await fetchJson(url, {
         headers: { Authorization: `Bearer ${token}` }
-      });
+      }, 'API principal de alojamientos');
     } catch (error) {
       if (error.upstreamStatus === 401 || error.upstreamStatus === 403) {
         const authError = new Error('La sesión no es válida o no permite consultar este alojamiento.');

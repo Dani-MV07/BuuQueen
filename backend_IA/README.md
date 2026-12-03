@@ -24,7 +24,7 @@ La clave de Groq solo se usa en este backend; no la incluyas en el frontend. El 
 ```json
 {
   "slug": "alojamiento-ejemplo-1",
-  "message": "¿Qué sitios interesantes hay cerca?",
+  "message": "¿Qué tiempo se prevé durante mi estancia?",
   "history": [],
   "checkInDate": "2026-12-10",
   "checkOutDate": "2026-12-12"
@@ -42,6 +42,6 @@ La clave de Groq solo se usa en este backend; no la incluyas en el frontend. El 
 - `src/middleware`: autenticación delegada, validación y errores.
 - `src/schemas`: validación del cuerpo del chat.
 
-Los lugares se obtienen mediante OpenStreetMap Overpass y el pronóstico mediante Open-Meteo. Si estas fuentes no responden o no tienen datos para las fechas, el asistente lo comunica y no debe inventar resultados. Las respuestas sobre servicios del alojamiento se limitan a los datos registrados; si no constan, se recomienda consultar al anfitrión.
+El pronóstico se obtiene mediante Open-Meteo. Si la fuente no responde o no tiene datos para las fechas, el asistente lo comunica y no inventa resultados. Las respuestas sobre servicios del alojamiento se limitan a los datos registrados; si no constan, se recomienda consultar al anfitrión. El asistente no consulta lugares cercanos ni debe inventarlos o recomendarlos como si estuvieran verificados.
 
-Configura `FRONTEND_ORIGINS` con los orígenes permitidos separados por comas. `BOOKING_API_URL`, `GROQ_MODEL`, `EXTERNAL_REQUEST_TIMEOUT_MS` y `PLACES_SEARCH_RADIUS_METERS` permiten ajustar el servicio.
+Configura `FRONTEND_ORIGINS` con los orígenes permitidos separados por comas. `BOOKING_API_URL`, `GROQ_MODEL` y `EXTERNAL_REQUEST_TIMEOUT_MS` permiten ajustar el servicio.

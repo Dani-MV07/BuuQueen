@@ -78,7 +78,7 @@ const weatherRepository = {
       start_date: range.startDate,
       end_date: range.endDate
     });
-    const result = await fetchJson(url);
+    const result = await fetchJson(url, {}, 'Open-Meteo');
     const days = (result.daily?.time || []).map((date, index) => ({
       date,
       conditions: WEATHER_CODES[result.daily.weather_code[index]] || 'Condiciones no especificadas',

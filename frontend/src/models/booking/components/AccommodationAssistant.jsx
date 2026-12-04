@@ -4,6 +4,7 @@ import assistantService from '../services/assistantService';
 const suggestions = [
   '¿Qué servicios constan en el alojamiento?',
   '¿Qué tiempo hará durante mi estancia?',
+  '¿Qué lugares de interés hay cerca del alojamiento?',
   'Propón un plan con una alternativa si llueve.'
 ];
 

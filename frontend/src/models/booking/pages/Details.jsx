@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ErrorState from '../../../components/shared/ErrorState';
 import Skeleton from '../../../components/shared/Skeleton';
+import AccommodationMap from '../components/AccommodationMap';
 import AccommodationAssistant from '../components/AccommodationAssistant';
 import Carousel from '../components/Carousel';
 import productService from '../services/productService';
@@ -113,6 +114,7 @@ export default function Details() {
             checkInDate={checkInDate}
             checkOutDate={checkOutDate}
           />
+          <AccommodationMap product={product} />
         </div>
         <div className="booking-details-copy">
           <p className="eyebrow">{product.location_id?.name}</p>

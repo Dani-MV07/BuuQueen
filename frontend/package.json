@@ -17,7 +17,8 @@
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "latest",
-    "zod": "^4.4.3"
+    "zod": "^4.4.3",
+    "leaflet": "^1.9.4"
   },
   "devDependencies": {}
 }

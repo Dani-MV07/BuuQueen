@@ -1,6 +1,12 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../auth/AuthContext';
 
+const navigationItems = [
+  { to: '/booking', label: 'Inicio', icon: '⌂', end: true },
+  { to: '/booking/shop', label: 'Alojamientos', icon: '▦' },
+  { to: '/profile', label: 'Mi cuenta', icon: '♙' }
+];
+
 export default function BookingHeader() {
   const navigate = useNavigate();
   const { user, isAdmin, isAuthenticated, logout } = useAuth();
@@ -12,32 +18,43 @@ export default function BookingHeader() {
   }
 
   return (
-    <header className="booking-header">
-      <NavLink className="booking-brand" to="/booking">
-        <span className="booking-brand-mark" aria-hidden="true">
-          <span className="booking-brand-orbit" />
-          <img className="booking-brand-icon" src="/buuqueen-icon.png" alt="" />
-        </span>
-        <span className="booking-brand-copy">
-          <strong>BuuQueen</strong>
-        </span>
+    <aside className="app-sidebar">
+      <NavLink className="app-sidebar-brand" to="/booking" aria-label="BuuQueen, inicio">
+        <img src="/buuqueen-icon.png" alt="" />
+        <strong>BuuQueen</strong>
       </NavLink>
-      <nav className="booking-nav" aria-label="Navegación principal">
-        <NavLink end to="/booking">Inicio</NavLink>
-        <NavLink to="/booking/shop">Alojamientos</NavLink>
-        <NavLink to="/profile">Mi cuenta</NavLink>
-        {isAdmin && <NavLink className="booking-dashboard-link" to="/accommodations">Dashboard admin</NavLink>}
+      <nav className="app-sidebar-nav" aria-label="Navegación principal">
+        {navigationItems.map(({ to, label, icon, end }) => (
+          <NavLink
+            key={to}
+            end={end}
+            to={to}
+            className={({ isActive }) => `app-sidebar-link${isActive ? ' active' : ''}`}
+          >
+            <span className="app-sidebar-icon" aria-hidden="true">{icon}</span>
+            <span>{label}</span>
+          </NavLink>
+        ))}
+        {isAdmin && (
+          <NavLink
+            to="/accommodations"
+            className={({ isActive }) => `app-sidebar-link${isActive ? ' active' : ''}`}
+          >
+            <span className="app-sidebar-icon" aria-hidden="true">▤</span>
+            <span>Dashboard admin</span>
+          </NavLink>
+        )}
       </nav>
-      {isAuthenticated ? (
-        <div className="booking-account">
-          <span className="booking-account-name" title={displayName}>{displayName}</span>
-          <button className="booking-logout" type="button" onClick={handleLogout}>Cerrar sesión</button>
-        </div>
-      ) : (
-        <div className="booking-account">
-          <NavLink className="booking-login-link" to="/login">Iniciar sesión</NavLink>
-        </div>
-      )}
-    </header>
+      <div className="app-sidebar-footer">
+        {isAuthenticated ? (
+          <>
+            <span className="app-sidebar-user" title={displayName}>{displayName}</span>
+            <button type="button" onClick={handleLogout}>Cerrar sesión</button>
+          </>
+        ) : (
+          <NavLink to="/login">Iniciar sesión</NavLink>
+        )}
+      </div>
+    </aside>
   );
 }

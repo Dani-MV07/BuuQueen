@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthContext';
 import { resolveAssetUrl } from '../../services/apiService';
-import BookingHeader from '../../models/booking/components/BookingHeader';
 
 export default function Layout({ children }) {
   const { pathname } = useLocation();
@@ -16,7 +15,6 @@ export default function Layout({ children }) {
 
   return (
     <div className="admin-application">
-      <BookingHeader />
       <div className="admin-shell">
         <aside className="sidebar">
           <NavLink to="/accommodations" className="brand">
@@ -30,6 +28,9 @@ export default function Layout({ children }) {
           </NavLink>
           <div className="sidebar-section-label">GESTIÓN</div>
           <nav className="sidebar-nav" aria-label="Navegación de administración">
+            <NavLink to="/booking" className="sidebar-link">
+              <span aria-hidden="true">←</span> Ir a alojamientos
+            </NavLink>
             <NavLink to="/profile" className={({ isActive }) => `sidebar-link${isActive ? ' active' : ''}`}>
               <span aria-hidden="true">♙</span> Mi perfil
             </NavLink>

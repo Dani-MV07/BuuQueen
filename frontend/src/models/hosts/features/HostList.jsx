@@ -37,7 +37,7 @@ export default function HostList() {
   async function changeStatus(host) {
     const options = Object.fromEntries(statuses);
     if (host.status && !Object.hasOwn(options, host.status)) options[host.status] = `Mantener estado actual: ${host.status}`;
-    const result = await Swal.fire({ title: 'Cambiar estado del anfitrión', input: 'select', inputOptions: options, inputValue: host.status || 'active', showCancelButton: true, confirmButtonText: 'Guardar estado', cancelButtonText: 'Cancelar', confirmButtonColor: '#003b95' });
+    const result = await Swal.fire({ title: 'Cambiar estado del anfitrión', input: 'select', inputOptions: options, inputValue: host.status || 'active', showCancelButton: true, confirmButtonText: 'Guardar estado', cancelButtonText: 'Cancelar' });
     if (result.isConfirmed && result.value !== host.status) await perform(host, 'status', () => hostService.setStatus(host._id, result.value));
   }
   async function remove(host) {

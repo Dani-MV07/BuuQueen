@@ -42,7 +42,7 @@ export default function VariantList() {
   async function changeStatus(variant) {
     const options = Object.fromEntries(statuses);
     if (variant.status && !Object.hasOwn(options, variant.status)) options[variant.status] = `Mantener estado actual: ${variant.status}`;
-    const result = await Swal.fire({ title: 'Cambiar estado de la variante', input: 'select', inputOptions: options, inputValue: variant.status || 'available', showCancelButton: true, confirmButtonText: 'Guardar estado', cancelButtonText: 'Cancelar', confirmButtonColor: '#003b95' });
+    const result = await Swal.fire({ title: 'Cambiar estado de la variante', input: 'select', inputOptions: options, inputValue: variant.status || 'available', showCancelButton: true, confirmButtonText: 'Guardar estado', cancelButtonText: 'Cancelar' });
     if (result.isConfirmed && result.value !== variant.status) await perform(variant, 'status', () => variantService.setStatus(variant._id, result.value));
   }
   async function remove(variant) {

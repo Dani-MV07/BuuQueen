@@ -37,7 +37,7 @@ export default function UserList() {
       ? Object.fromEntries([['active', 'Activo'], ...(user.status && user.status !== 'active' ? [[user.status, `Mantener estado actual: ${user.status}`]] : [])])
       : Object.fromEntries(statuses);
     if (!user.profile && user.status && !Object.hasOwn(options, user.status)) options[user.status] = `Mantener estado actual: ${user.status}`;
-    const result = await Swal.fire({ title: 'Cambiar estado del usuario', input: 'select', inputOptions: options, inputValue: user.profile ? 'active' : user.status || 'active', showCancelButton: true, confirmButtonText: 'Guardar estado', cancelButtonText: 'Cancelar', confirmButtonColor: '#003b95' });
+    const result = await Swal.fire({ title: 'Cambiar estado del usuario', input: 'select', inputOptions: options, inputValue: user.profile ? 'active' : user.status || 'active', showCancelButton: true, confirmButtonText: 'Guardar estado', cancelButtonText: 'Cancelar' });
     if (result.isConfirmed && result.value !== user.status) await perform(user, 'status', () => userService.setStatus(user._id, result.value));
   }
   async function remove(user) {

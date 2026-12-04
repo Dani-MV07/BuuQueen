@@ -34,7 +34,7 @@ export default function RoleList() {
   async function changeStatus(role) {
     const options = Object.fromEntries(statuses);
     if (role.status && !Object.hasOwn(options, role.status)) options[role.status] = `Mantener estado actual: ${role.status}`;
-    const result = await Swal.fire({ title: 'Cambiar estado del rol', input: 'select', inputOptions: options, inputValue: role.status || 'active', showCancelButton: true, confirmButtonText: 'Guardar estado', cancelButtonText: 'Cancelar', confirmButtonColor: '#003b95' });
+    const result = await Swal.fire({ title: 'Cambiar estado del rol', input: 'select', inputOptions: options, inputValue: role.status || 'active', showCancelButton: true, confirmButtonText: 'Guardar estado', cancelButtonText: 'Cancelar' });
     if (result.isConfirmed && result.value !== role.status) await perform(role, 'status', () => roleService.setStatus(role._id, result.value));
   }
   async function remove(role) {

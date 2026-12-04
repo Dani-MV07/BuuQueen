@@ -35,7 +35,7 @@ export default function LocationList() {
   async function changeStatus(location) {
     const options = Object.fromEntries(statuses);
     if (location.status && !Object.hasOwn(options, location.status)) options[location.status] = `Mantener estado actual: ${location.status}`;
-    const result = await Swal.fire({ title: 'Cambiar estado de la ubicación', input: 'select', inputOptions: options, inputValue: location.status || 'active', showCancelButton: true, confirmButtonText: 'Guardar estado', cancelButtonText: 'Cancelar', confirmButtonColor: '#003b95' });
+    const result = await Swal.fire({ title: 'Cambiar estado de la ubicación', input: 'select', inputOptions: options, inputValue: location.status || 'active', showCancelButton: true, confirmButtonText: 'Guardar estado', cancelButtonText: 'Cancelar' });
     if (result.isConfirmed && result.value !== location.status) await perform(location, 'status', () => locationService.setStatus(location._id, result.value));
   }
   async function remove(location) {

@@ -9,12 +9,15 @@ function getThemeKey(user) {
 }
 
 function readTheme(key) {
+  let savedTheme;
   try {
-    return window.localStorage.getItem(key) === 'dark' ? 'dark' : 'light';
+    savedTheme = window.localStorage.getItem(key);
   } catch (error) {
     console.error('No se pudo leer la preferencia de tema.', error);
-    return 'light';
   }
+
+  if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
 export function ThemeProvider({ children }) {
@@ -28,6 +31,15 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+
+    const themeColorMetas = document.querySelectorAll('meta[name="theme-color"]');
+    const lightThemeColor = themeColorMetas[0];
+    const darkThemeColor = themeColorMetas[1];
+
+    if (lightThemeColor && darkThemeColor) {
+      lightThemeColor.media = theme === 'light' ? 'all' : 'not all';
+      darkThemeColor.media = theme === 'dark' ? 'all' : 'not all';
+    }
   }, [theme]);
 
   const setTheme = useCallback((nextTheme) => {

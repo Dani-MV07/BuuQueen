@@ -12,7 +12,9 @@ export async function confirmAction({
     showCancelButton: true,
     confirmButtonText,
     cancelButtonText: 'Cancelar',
-    confirmButtonColor: '#b94732'
+    customClass: {
+      confirmButton: 'swal2-destructive'
+    }
   });
 
   return result.isConfirmed;

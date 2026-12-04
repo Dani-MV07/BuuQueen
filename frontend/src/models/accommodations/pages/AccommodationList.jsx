@@ -168,7 +168,6 @@ export default function AccommodationList() {
       showCancelButton: true,
       confirmButtonText: 'Guardar estado',
       cancelButtonText: 'Cancelar',
-      confirmButtonColor: '#003b95',
       inputValidator: (value) => value ? undefined : 'Selecciona un estado.'
     });
 

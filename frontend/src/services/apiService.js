@@ -1,6 +1,6 @@
 import { getAuthToken } from '../utils/authStorage';
 
-const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000/api').replace(/\/$/, '');
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:4000/api').replace(/\/$/, '');
 
 export function resolveAssetUrl(value) {
   if (!value || /^(?:https?:|data:)/i.test(value)) return value || '';

@@ -4,7 +4,7 @@ Frontend React + Vite conectado a la API REST Express + MongoDB proporcionada.
 
 ## Requisitos
 - Node.js 18+
-- La API ejecutándose en `http://localhost:3000`
+- El backend principal, el backend de IA y el API Gateway ejecutándose
 
 ## Instalación y Ejecución
 
@@ -19,9 +19,9 @@ La aplicación quedará disponible en `http://localhost:4200`.
 ## Configuración de la API
 Por defecto usa:
 ```env
-VITE_API_URL=http://localhost:3000/api
+VITE_API_URL=http://localhost:4000/api
+VITE_ASSISTANT_API_URL=http://localhost:4000/api
 ```
-Puedes cambiarlo en `.env` si la API está en otro host/puerto.
 
 ## Funcionalidades
 - Listado de alojamientos: `GET /api/accommodations`

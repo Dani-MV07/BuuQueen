@@ -1,7 +1,7 @@
 import { getAuthToken } from '../../../utils/authStorage';
 
 const ASSISTANT_API_URL = (
-  import.meta.env.VITE_ASSISTANT_API_URL || 'http://localhost:3001/api'
+  import.meta.env.VITE_ASSISTANT_API_URL || 'http://localhost:4000/api'
 ).replace(/\/$/, '');
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 

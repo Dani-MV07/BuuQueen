@@ -6981,18 +6981,6 @@ html[data-theme="dark"] .booking-accommodation-map-canvas .leaflet-tile-pane {
   }
 }
 
-.booking-catalog-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.booking-catalog-toolbar .booking-results-count {
-  margin: 0;
-}
-
 .booking-view-switch {
   display: inline-flex;
   gap: 4px;
@@ -7047,11 +7035,6 @@ html[data-theme="dark"] .booking-accommodation-map-canvas .leaflet-tile-pane {
 }
 
 @media (max-width: 620px) {
-  .booking-catalog-toolbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
   .booking-view-switch {
     width: 100%;
   }

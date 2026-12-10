@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import ErrorState from '../../../components/shared/ErrorState';
 import Skeleton from '../../../components/shared/Skeleton';
+import ActiveFilterChips from '../components/filters/ActiveFilterChips';
+import FilterPanel from '../components/filters/FilterPanel';
 import Pagination from '../components/Pagination';
 import ProductCard from '../components/ProductCard';
 import Select from '../components/Select';
@@ -49,15 +51,8 @@ export default function Shop() {
   } = useProdsSearch(initialFilters);
   const [page, setPage] = useState(1);
   const [viewMode, setViewMode] = useState('cards');
-  const [priceInputs, setPriceInputs] = useState({ min: '', max: '' });
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const syncingFromUrl = useRef(false);
-
-  useEffect(() => {
-    setPriceInputs({
-      min: String(filters.priceMin ?? priceBounds.min),
-      max: String(filters.priceMax ?? priceBounds.max)
-    });
-  }, [filters.priceMin, filters.priceMax, priceBounds.min, priceBounds.max]);
 
   useEffect(() => {
     setPage(1);
@@ -105,33 +100,24 @@ export default function Shop() {
     [page, products]
   );
   const activeFiltersCount = [
-    filters.search,
-    filters.category,
-    filters.country || filters.city,
-    filters.host,
-    filters.priceMin !== null,
-    filters.priceMax !== null,
-    filters.sort !== 'recommended'
+    Boolean(filters.search.trim()),
+    Boolean(filters.category),
+    Boolean(filters.country || filters.city),
+    Boolean(filters.host),
+    filters.priceMin !== null || filters.priceMax !== null
   ].filter(Boolean).length;
-  const minPriceText = priceInputs.min || String(priceBounds.min);
-  const maxPriceText = priceInputs.max || String(priceBounds.max);
 
-  function commitPriceInput(bound) {
-    const rawValue = priceInputs[bound];
-    if (rawValue === '') {
-      updateFilter(bound === 'min' ? 'priceMin' : 'priceMax', null);
-      return;
-    }
-
-    const value = Number(rawValue);
-    if (!Number.isFinite(value)) return;
-
-    const boundedValue = Math.max(priceBounds.min, Math.min(value, priceBounds.max));
-    if (bound === 'min') {
-      updateFilter('priceMin', Math.min(boundedValue, filters.priceMax ?? priceBounds.max));
-      return;
-    }
-    updateFilter('priceMax', Math.max(boundedValue, filters.priceMin ?? priceBounds.min));
+  function clearFilters() {
+    updateFilters({
+      search: '',
+      category: '',
+      country: '',
+      city: '',
+      host: '',
+      priceMin: null,
+      priceMax: null,
+      sort: 'recommended'
+    });
   }
 
   return (
@@ -142,258 +128,97 @@ export default function Shop() {
         <p>Filtra el catálogo y encuentra el lugar perfecto para tu viaje.</p>
       </header>
 
-      <div className="booking-shop-layout">
-        <aside className="booking-toolbar" aria-label="Filtros de alojamientos">
-          <div className="booking-filter-heading">
-            <div className="booking-filter-title">
-              <span>PERSONALIZA TU ESTANCIA</span>
-              <h2>Filtros</h2>
-            </div>
-            {activeFiltersCount > 0 && (
-              <span className="booking-filter-count" aria-label={`${activeFiltersCount} filtros activos`}>
-                {activeFiltersCount}
-              </span>
-            )}
-            <button
-              type="button"
-              className="booking-filter-reset"
-              onClick={() => {
-                updateFilter('search', '');
-                updateFilter('category', '');
-                updateFilter('country', '');
-                updateFilter('city', '');
-                updateFilter('host', '');
-                updateFilter('priceMin', null);
-                updateFilter('priceMax', null);
-                updateFilter('sort', 'recommended');
-              }}
-            >
-              Limpiar
-            </button>
-          </div>
-          <label className="booking-inline-search">
-            <span className="visually-hidden">Buscar destino o alojamiento</span>
-            <input
-              type="search"
-              value={filters.search}
-              onChange={(event) => updateFilter('search', event.target.value)}
-              placeholder="Destino, alojamiento..."
-            />
-            <svg className="booking-filter-search-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="10.8" cy="10.8" r="6.8" />
-              <path d="m16 16 4.5 4.5" />
-            </svg>
-          </label>
-          <details className="booking-price-filter" open>
-            <summary>Precio</summary>
-            <div className="booking-price-range">
-              <div className="booking-price-rail" aria-hidden="true">
-                <span
-                  style={{
-                    left: `${priceBounds.max > priceBounds.min
-                      ? ((filters.priceMin ?? priceBounds.min) - priceBounds.min) / (priceBounds.max - priceBounds.min) * 100
-                      : 0}%`,
-                    right: `${priceBounds.max > priceBounds.min
-                      ? 100 - ((filters.priceMax ?? priceBounds.max) - priceBounds.min) / (priceBounds.max - priceBounds.min) * 100
-                      : 0}%`
-                  }}
-                />
-              </div>
-              <input
-                className="booking-price-slider-min"
-                type="range"
-                min={priceBounds.min}
-                max={priceBounds.max}
-                value={filters.priceMin ?? priceBounds.min}
-                onChange={(event) => {
-                  const value = Number(event.target.value);
-                  const maximum = filters.priceMax ?? priceBounds.max;
-                  updateFilter('priceMin', Math.min(value, maximum));
-                }}
-                aria-label="Precio mínimo"
-              />
-              <input
-                className="booking-price-slider-max"
-                type="range"
-                min={priceBounds.min}
-                max={priceBounds.max}
-                value={filters.priceMax ?? priceBounds.max}
-                onChange={(event) => {
-                  const value = Number(event.target.value);
-                  const minimum = filters.priceMin ?? priceBounds.min;
-                  updateFilter('priceMax', Math.max(value, minimum));
-                }}
-                aria-label="Precio máximo"
-              />
-              <span
-                className="booking-price-slider-thumb booking-price-slider-thumb-min"
-                style={{
-                  left: `${priceBounds.max > priceBounds.min
-                    ? ((filters.priceMin ?? priceBounds.min) - priceBounds.min) / (priceBounds.max - priceBounds.min) * 100
-                    : 0}%`
-                }}
-                aria-hidden="true"
-              />
-              <span
-                className="booking-price-slider-thumb booking-price-slider-thumb-max"
-                style={{
-                  left: `${priceBounds.max > priceBounds.min
-                    ? ((filters.priceMax ?? priceBounds.max) - priceBounds.min) / (priceBounds.max - priceBounds.min) * 100
-                    : 100}%`
-                }}
-                aria-hidden="true"
-              />
-            </div>
-            <div className="booking-price-values">
-              <label className="booking-price-input">
-                <span className="visually-hidden">Precio mínimo en euros</span>
-                <input
-                  type="number"
-                  inputMode="numeric"
-                  min={priceBounds.min}
-                  max={filters.priceMax ?? priceBounds.max}
-                  step="1"
-                  value={priceInputs.min}
-                  style={{ width: `${Math.max(minPriceText.length, 2)}ch` }}
-                  onChange={(event) => setPriceInputs((current) => ({ ...current, min: event.target.value }))}
-                  onBlur={() => commitPriceInput('min')}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter') event.currentTarget.blur();
-                  }}
-                  aria-label="Precio mínimo"
-                />
-                <span aria-hidden="true">€</span>
-              </label>
-              <span className="booking-price-separator" aria-hidden="true">–</span>
-              <label className="booking-price-input">
-                <span className="visually-hidden">Precio máximo en euros</span>
-                <input
-                  type="number"
-                  inputMode="numeric"
-                  min={filters.priceMin ?? priceBounds.min}
-                  max={priceBounds.max}
-                  step="1"
-                  value={priceInputs.max}
-                  style={{ width: `${Math.max(maxPriceText.length, 2)}ch` }}
-                  onChange={(event) => setPriceInputs((current) => ({ ...current, max: event.target.value }))}
-                  onBlur={() => commitPriceInput('max')}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter') event.currentTarget.blur();
-                  }}
-                  aria-label="Precio máximo"
-                />
-                <span aria-hidden="true">€</span>
-              </label>
-            </div>
-          </details>
-          <details className="booking-filter-section" open>
-            <summary>
-              <span>Categoría</span>
-              <small>{filters.category || 'Todas'}</small>
-            </summary>
-            <Select
-              name="booking-category"
-              label="Seleccionar categoría"
-              value={filters.category}
-              onChange={(value) => updateFilter('category', value)}
-              options={[
-                { value: '', label: 'Todas las categorías' },
-                ...categories.map((category) => ({ value: category, label: category }))
-              ]}
-            />
-          </details>
-          <details className="booking-filter-section">
-            <summary>
-              <span>Ubicación</span>
-              <small>{filters.city || filters.country || 'Todas'}</small>
-            </summary>
-            <div className="booking-location-fields">
-              <Select
-                name="booking-country"
-                label="País"
-                value={filters.country}
-                onChange={(value) => updateFilters({ country: value, city: '' })}
-                options={[
-                  { value: '', label: 'Todos los países' },
-                  ...countries.map((country) => ({ value: country, label: country }))
-                ]}
-              />
-              <Select
-                name="booking-city"
-                label="Ciudad"
-                value={filters.city}
-                disabled={!filters.country}
-                onChange={(value) => updateFilter('city', value)}
-                options={[
-                  { value: '', label: filters.country ? 'Todas las ciudades' : 'Elige un país primero' },
-                  ...cities.map((city) => ({ value: city, label: city }))
-                ]}
-              />
-            </div>
-          </details>
-          <details className="booking-filter-section">
-            <summary>
-              <span>Anfitrión</span>
-              <small>{filters.host || 'Todos'}</small>
-            </summary>
-            <Select
-              name="booking-host"
-              label="Seleccionar anfitrión"
-              value={filters.host}
-              onChange={(value) => updateFilter('host', value)}
-              options={[
-                { value: '', label: 'Todos los anfitriones' },
-                ...hosts.map((host) => ({ value: host, label: host }))
-              ]}
-            />
-          </details>
-          <div className="booking-sort-section">
-            <Select
-              name="booking-sort"
-              label="Ordenar por"
-              value={filters.sort}
-              onChange={(value) => updateFilter('sort', value)}
-              options={[
-                { value: 'recommended', label: 'Recomendados' },
-                { value: 'price-asc', label: 'Precio: menor a mayor' },
-                { value: 'price-desc', label: 'Precio: mayor a menor' },
-                { value: 'title', label: 'Nombre' }
-              ]}
-            />
-          </div>
-        </aside>
+      <div className="bqf-layout">
+        <button
+          className="bqf-filter-toggle"
+          type="button"
+          aria-expanded={mobileFiltersOpen}
+          aria-controls="booking-filter-panel"
+          onClick={() => setMobileFiltersOpen((isOpen) => !isOpen)}
+        >
+          Filtros ({activeFiltersCount})
+        </button>
+        <FilterPanel
+          id="booking-filter-panel"
+          isOpen={mobileFiltersOpen}
+          filters={filters}
+          categories={categories}
+          countries={countries}
+          cities={cities}
+          hosts={hosts}
+          priceBounds={priceBounds}
+          activeFiltersCount={activeFiltersCount}
+          onFilterChange={updateFilter}
+          onFiltersChange={updateFilters}
+          onClear={clearFilters}
+        />
 
         <div className="booking-catalog">
           {error && <ErrorState message={error} />}
-          {loading ? <Skeleton rows={4} /> : error ? null : products.length === 0 ? (
-            <p className="booking-empty">No encontramos alojamientos con esos filtros. Prueba otra búsqueda.</p>
-          ) : (
+          {loading ? <Skeleton rows={4} /> : error ? null : (
             <>
-              <div className="booking-catalog-toolbar">
-                <p className="booking-results-count">{products.length} {products.length === 1 ? 'alojamiento' : 'alojamientos'}</p>
-                <div className="booking-view-switch" role="group" aria-label="Cambiar vista de alojamientos">
-                  <button
-                    type="button"
-                    className={viewMode === 'cards' ? 'is-selected' : ''}
-                    aria-pressed={viewMode === 'cards'}
-                    onClick={() => setViewMode('cards')}
-                  >
-                    Tarjetas
-                  </button>
-                  <button
-                    type="button"
-                    className={viewMode === 'list' ? 'is-selected' : ''}
-                    aria-pressed={viewMode === 'list'}
-                    onClick={() => setViewMode('list')}
-                  >
-                    Lista
-                  </button>
+              <div className="bqf-catalog-toolbar">
+                <p className="booking-results-count">
+                  {products.length} {products.length === 1 ? 'alojamiento' : 'alojamientos'}
+                </p>
+                <div className="bqf-results-controls">
+                  <div className="bqf-sort">
+                    <Select
+                      name="booking-sort"
+                      label="Ordenar por"
+                      value={filters.sort}
+                      onChange={(value) => updateFilter('sort', value)}
+                      options={[
+                        { value: 'recommended', label: 'Recomendados' },
+                        { value: 'price-asc', label: 'Precio: menor a mayor' },
+                        { value: 'price-desc', label: 'Precio: mayor a menor' },
+                        { value: 'title', label: 'Nombre' }
+                      ]}
+                    />
+                  </div>
+                  <div className="booking-view-switch" role="group" aria-label="Cambiar vista de alojamientos">
+                    <button
+                      type="button"
+                      className={viewMode === 'cards' ? 'is-selected' : ''}
+                      aria-pressed={viewMode === 'cards'}
+                      onClick={() => setViewMode('cards')}
+                    >
+                      Tarjetas
+                    </button>
+                    <button
+                      type="button"
+                      className={viewMode === 'list' ? 'is-selected' : ''}
+                      aria-pressed={viewMode === 'list'}
+                      onClick={() => setViewMode('list')}
+                    >
+                      Lista
+                    </button>
+                  </div>
                 </div>
               </div>
-              <div className={`booking-product-grid${viewMode === 'list' ? ' is-list' : ''}`}>
-                {visibleProducts.map((product) => <ProductCard key={product._id} product={product} />)}
-              </div>
-              <Pagination page={page} pageCount={pageCount} onChange={setPage} />
+
+              <ActiveFilterChips
+                filters={filters}
+                priceBounds={priceBounds}
+                onFilterChange={updateFilter}
+                onFiltersChange={updateFilters}
+              />
+
+              {products.length === 0 ? (
+                <div className="bqf-empty-state">
+                  <p className="booking-empty">No encontramos alojamientos con esos filtros. Prueba otra búsqueda.</p>
+                  <button className="bqf-clear-results" type="button" onClick={clearFilters}>
+                    Limpiar filtros
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <div className={`booking-product-grid${viewMode === 'list' ? ' is-list' : ''}`}>
+                    {visibleProducts.map((product) => <ProductCard key={product._id} product={product} />)}
+                  </div>
+                  <Pagination page={page} pageCount={pageCount} onChange={setPage} />
+                </>
+              )}
             </>
           )}
         </div>

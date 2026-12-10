@@ -12,6 +12,10 @@ function getHostName(product) {
   return product.host_id?.name || product.host_id?.user_id?.name || '';
 }
 
+function isAvailableProduct(product) {
+  return product.isActive !== false && product.status === 'published';
+}
+
 export default function useFilters(products, initialFilters = {}, { includeUnavailable = false } = {}) {
   const [filters, setFilters] = useState(() => ({
     search: '',
@@ -25,8 +29,13 @@ export default function useFilters(products, initialFilters = {}, { includeUnava
     ...initialFilters
   }));
 
+  const eligibleProducts = useMemo(
+    () => includeUnavailable ? products : products.filter(isAvailableProduct),
+    [includeUnavailable, products]
+  );
+
   const priceBounds = useMemo(() => {
-    const prices = products
+    const prices = eligibleProducts
       .map(getStartingPrice)
       .filter(Number.isFinite);
     if (!prices.length) return { min: 0, max: 0 };
@@ -34,42 +43,41 @@ export default function useFilters(products, initialFilters = {}, { includeUnava
       min: Math.floor(Math.min(...prices)),
       max: Math.ceil(Math.max(...prices))
     };
-  }, [products]);
+  }, [eligibleProducts]);
 
   const categories = useMemo(() => {
-    const names = products
+    const names = eligibleProducts
       .map((product) => product.category_id?.name)
       .filter(Boolean);
     return [...new Set(names)].sort((a, b) => a.localeCompare(b, 'es'));
-  }, [products]);
+  }, [eligibleProducts]);
 
   const countries = useMemo(() => {
-    const names = products
+    const names = eligibleProducts
       .map((product) => product.location_id?.country)
       .filter(Boolean);
     return [...new Set(names)].sort((a, b) => a.localeCompare(b, 'es'));
-  }, [products]);
+  }, [eligibleProducts]);
 
   const cities = useMemo(() => {
-    const names = products
+    const names = eligibleProducts
       .filter((product) => !filters.country || product.location_id?.country === filters.country)
       .map((product) => product.location_id?.city)
       .filter(Boolean);
     return [...new Set(names)].sort((a, b) => a.localeCompare(b, 'es'));
-  }, [filters.country, products]);
+  }, [eligibleProducts, filters.country]);
 
   const hosts = useMemo(() => {
-    const names = products
-      .filter((product) => includeUnavailable || (product.isActive !== false && product.status === 'published'))
+    const names = eligibleProducts
       .map(getHostName)
       .filter(Boolean);
     return [...new Set(names)].sort((a, b) => a.localeCompare(b, 'es'));
-  }, [includeUnavailable, products]);
+  }, [eligibleProducts]);
 
   const filteredProducts = useMemo(() => {
     const query = filters.search.trim().toLocaleLowerCase('es');
     const results = products.filter((product) => {
-      if (!includeUnavailable && (product.isActive === false || product.status !== 'published')) return false;
+      if (!includeUnavailable && !isAvailableProduct(product)) return false;
       if (filters.category && product.category_id?.name !== filters.category) return false;
       if (filters.country && product.location_id?.country !== filters.country) return false;
       if (filters.city && product.location_id?.city !== filters.city) return false;

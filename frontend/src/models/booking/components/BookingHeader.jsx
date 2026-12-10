@@ -23,9 +23,13 @@ export default function BookingHeader() {
     navigate('/login', { replace: true });
   }
 
+  function handleMouseSelection(event) {
+    if (event.detail > 0) event.currentTarget.blur();
+  }
+
   return (
     <aside className="app-sidebar">
-      <NavLink className="app-sidebar-brand" to="/booking" aria-label="BuuQueen, inicio">
+      <NavLink className="app-sidebar-brand" to="/booking" aria-label="BuuQueen, inicio" onClick={handleMouseSelection}>
         <img src="/buuqueen-icon.png" alt="" />
         <strong className="app-sidebar-brand-label">BuuQueen</strong>
       </NavLink>
@@ -35,6 +39,7 @@ export default function BookingHeader() {
             key={to}
             end={end}
             to={to}
+            onClick={handleMouseSelection}
             className={({ isActive }) => `app-sidebar-link${isActive ? ' active' : ''}`}
           >
             <span className="app-sidebar-icon" aria-hidden="true">{icon}</span>
@@ -44,6 +49,7 @@ export default function BookingHeader() {
         {isAdmin && (
           <NavLink
             to="/accommodations"
+            onClick={handleMouseSelection}
             className={({ isActive }) => `app-sidebar-link${isActive ? ' active' : ''}`}
           >
             <span className="app-sidebar-icon" aria-hidden="true">▤</span>

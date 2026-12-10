@@ -41,6 +41,10 @@ export default function LoginPage() {
         }
     }
 
+    function handleGuestAccess() {
+        navigate('/booking', { replace: true });
+    }
+
     return (
         <main className="login-page">
             <section className="login-panel" aria-labelledby="login-title">
@@ -83,6 +87,14 @@ export default function LoginPage() {
                     </button>
                 </form>
                 <footer className="login-footer">BUUQUEEN <span>·</span> Tu próxima estancia empieza aquí</footer>
+                <div className="login-divider" aria-hidden="true"><span>o</span></div>
+                <div className="login-guest-copy">
+                    <p>¿Solo quieres echar un vistazo?</p>
+                    <span>Explora alojamientos sin crear una cuenta.</span>
+                </div>
+                <button className="login-guest" type="button" onClick={handleGuestAccess}>
+                    Entrar como invitado <span aria-hidden="true">→</span>
+                </button>
             </section>
         </main>
     );
